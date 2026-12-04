@@ -1073,4 +1073,22 @@
 #values = df.loc[['JOB-1001','JOB-1002','JOB-1015','JOB-1477'],['technician','hours_worked','service_type']]
 #print(values)
 #--------------------------------------------------------------------------------------------------------------------------------------------------------
-clear
+import pandas as pd
+
+df = pd.read_csv(r"C:\Users\William\Downloads\automotive_python_practice\automotive_practice\automotive_service_raw.csv")
+#x = df[df.duplicated(keep=False)] #shows what duplicates there are
+#print(f"These are duplicates\n{x}")
+#cleaned = df.drop_duplicates()
+#print(f"This is the dataframe without duplicates \n {cleaned}")
+#nulls = df[df.isna().any(axis=1)]
+#print(f"These are the line items with null values\n {nulls} \n These can be addressed with the necessary representative")
+# 1. Drop rows that contain ANY null value (default behavior)
+#df_clean = df.dropna()
+#print(f"This is without any line items if there is any nulls \n {df_clean}")
+# 2. Drop rows only if ALL values in that row are null
+#df_clean2 = df.dropna(how="all")
+#print(f"This is the dataframe without any line item that has all nulls \n {df_clean2}")
+num_df = df.select_dtypes(include='number')
+negative = df[(num_df<0).any(axis=1)]
+print(f"These are the line items with negatives \n {negative}")
+df = df[df['col_name'] >= 0] # delete a specific column if it is negatie.
